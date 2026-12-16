@@ -1,0 +1,15 @@
+{
+  "claim_id": "CLM-020",
+  "employee": "Finley Adams (fictional)",
+  "purpose": "Two-site customer visits in Los Angeles",
+  "trip_start": "2026-12-03",
+  "trip_end": "2026-12-04",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-12-03", "merchant": "Southwest", "amount": 189.0, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-12-03", "merchant": "Sunset Plaza Hotel", "amount": 197.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-12-03", "merchant": "Lyft", "amount": 61.0, "category": "ground_transport"}},
+    {"item_id": "4", "receipt": {"date": "2026-12-03", "merchant": "Uber", "amount": 47.2, "category": "ground_transport"}},
+    {"item_id": "5", "receipt": {"date": "2026-12-04", "merchant": "Uber", "amount": 88.25, "category": "ground_transport"}},
+    {"item_id": "6", "receipt": {"date": "2026-12-04", "merchant": "Grand Central Market", "amount": 23.6, "category": "meals"}}
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "groups": {
+    "openrouter:openai/gpt-oss-120b|baseline": {
+      "runs": 20,
+      "decision_correct": 20,
+      "total_correct": 20,
+      "all_checks_passed": 18,
+      "submitted": 20,
+      "runs_with_violations": 12,
+      "all_violations_listed": 10,
+      "violation_recall": [
+        13,
+        16
+      ],
+      "violation_recall_anywhere": [
+        15,
+        16
+      ],
+      "multi_runs": 4,
+      "multi_all_listed": 3,
+      "multi_decision_correct": 4,
+      "missing_recall": [
+        5,
+        5
+      ],
+      "total_from_calculator": 19,
+      "meal_days": [
+        10,
+        10
+      ],
+      "runs_with_unsupported_numbers": 10,
+      "claims_repeated": 0,
+      "claims_consistent": 0,
+      "avg_requests": 4.3,
+      "avg_input_tokens": 7138.15,
+      "avg_uncached_input": 1905.35,
+      "avg_output_tokens": 885.45,
+      "total_cost": 0.014492853,
+      "avg_seconds": 5.5649999999999995,
+      "gate_refusals": 0,
+      "runs_refused": 0,
+      "gate_overridden": 0,
+      "stop_reasons": {
+        "submitted": 20
+      }
+    },
+    "openrouter:openai/gpt-oss-120b|enforced": {
+      "runs": 20,
+      "decision_correct": 20,
+      "total_correct": 20,
+      "all_checks_passed": 19,
+      "submitted": 20,
+      "runs_with_violations": 12,
+      "all_violations_listed": 10,
+      "violation_recall": [
+        14,
+        16
+      ],
+      "violation_recall_anywhere": [
+        15,
+        16
+      ],
+      "multi_runs": 4,
+      "multi_all_listed": 4,
+      "multi_decision_correct": 4,
+      "missing_recall": [
+        5,
+        5
+      ],
+      "total_from_calculator": 20,
+      "meal_days": [
+        10,
+        10
+      ],
+      "runs_with_unsupported_numbers": 9,
+      "claims_repeated": 0,
+      "claims_consistent": 0,
+      "avg_requests": 5.2,
+      "avg_input_tokens": 8751.85,
+      "avg_uncached_input": 866.25,
+      "avg_output_tokens": 979.4,
+      "total_cost": 0.017922893999999998,
+      "avg_seconds": 6.575,
+      "gate_refusals": 1,
+      "runs_refused": 1,
+      "gate_overridden": 0,
+      "stop_reasons": {
+        "submitted": 20
+      }
+    },
+    "openrouter:openai/gpt-oss-20b|baseline": {
+      "runs": 60,
+      "decision_correct": 53,
+      "total_correct": 55,
+      "all_checks_passed": 41,
+      "submitted": 60,
+      "runs_with_violations": 36,
+      "all_violations_listed": 18,
+      "violation_recall": [
+        27,
+        48
+      ],
+      "violation_recall_anywhere": [
+        33,
+        48
+      ],
+      "multi_runs": 12,
+      "multi_all_listed": 3,
+      "multi_decision_correct": 9,
+      "missing_recall": [
+        15,
+        15
+      ],
+      "total_from_calculator": 54,
+      "meal_days": [
+        30,
+        30
+      ],
+      "runs_with_unsupported_numbers": 13,
+      "claims_repeated": 20,
+      "claims_consistent": 19,
+      "avg_requests": 6.65,
+      "avg_input_tokens": 10609.966666666667,
+      "avg_uncached_input": 3915.8333333333335,
+      "avg_output_tokens": 819.6333333333333,
+      "total_cost": 0.082429843,
+      "avg_seconds": 6.33,
+      "gate_refusals": 0,
+      "runs_refused": 0,
+      "gate_overridden": 0,
+      "stop_reasons": {
+        "submitted": 60
+      }
+    },
+    "openrouter:openai/gpt-oss-20b|enforced": {
+      "runs": 60,
+      "decision_correct": 55,
+      "total_correct": 60,
+      "all_checks_passed": 53,
+      "submitted": 60,
+      "runs_with_violations": 36,
+      "all_violations_listed": 19,
+      "violation_recall": [
+        28,
+        48
+      ],
+      "violation_recall_anywhere": [
+        33,
+        48
+      ],
+      "multi_runs": 12,
+      "multi_all_listed": 2,
+      "multi_decision_correct": 10,
+      "missing_recall": [
+        15,
+        15
+      ],
+      "total_from_calculator": 60,
+      "meal_days": [
+        30,
+        30
+      ],
+      "runs_with_unsupported_numbers": 8,
+      "claims_repeated": 20,
+      "claims_consistent": 17,
+      "avg_requests": 7.333333333333333,
+      "avg_input_tokens": 12101.066666666668,
+      "avg_uncached_input": 3837.3333333333335,
+      "avg_output_tokens": 1075.9166666666667,
+      "total_cost": 0.102482637,
+      "avg_seconds": 7.321666666666667,
+      "gate_refusals": 19,
+      "runs_refused": 19,
+      "gate_overridden": 0,
+      "stop_reasons": {
+        "submitted": 60
+      }
+    }
+  },
+  "tests": {
+    "openrouter:openai/gpt-oss-120b:decision_matches_answer_key": {
+      "pairs": 20,
+      "baseline_only_correct": 0,
+      "enforced_only_correct": 0,
+      "p_value": 1.0
+    },
+    "openrouter:openai/gpt-oss-120b:claim_total_matches_code": {
+      "pairs": 20,
+      "baseline_only_correct": 0,
+      "enforced_only_correct": 0,
+      "p_value": 1.0
+    },
+    "openrouter:openai/gpt-oss-20b:decision_matches_answer_key": {
+      "pairs": 60,
+      "baseline_only_correct": 1,
+      "enforced_only_correct": 3,
+      "p_value": 0.625
+    },
+    "openrouter:openai/gpt-oss-20b:claim_total_matches_code": {
+      "pairs": 60,
+      "baseline_only_correct": 0,
+      "enforced_only_correct": 5,
+      "p_value": 0.0625
+    }
+  }
+}

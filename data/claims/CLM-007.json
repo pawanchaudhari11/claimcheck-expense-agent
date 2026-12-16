@@ -1,0 +1,14 @@
+{
+  "claim_id": "CLM-007",
+  "employee": "Casey Nguyen (fictional)",
+  "purpose": "Trade show in Las Vegas",
+  "trip_start": "2026-11-16",
+  "trip_end": "2026-11-17",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-11-16", "merchant": "Spirit Airlines", "amount": 198.0, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-11-16", "merchant": "Desert Sands Hotel", "amount": 159.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-11-16", "merchant": "Lyft", "amount": 72.4, "category": "ground_transport"}},
+    {"item_id": "4", "receipt": {"date": "2026-11-16", "merchant": "Strip Diner", "amount": 27.85, "category": "meals"}},
+    {"item_id": "5", "receipt": {"date": "2026-11-17", "merchant": "Lyft", "amount": 24.1, "category": "ground_transport"}}
+  ]
+}

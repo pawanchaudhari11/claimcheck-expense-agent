@@ -1,0 +1,13 @@
+{
+  "claim_id": "CLM-016",
+  "employee": "Parker Lin (fictional)",
+  "purpose": "Customer escalation in Honolulu",
+  "trip_start": "2026-12-01",
+  "trip_end": "2026-12-02",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-12-01", "merchant": "Hawaiian Airlines", "amount": 845.0, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-12-01", "merchant": "Waikiki Shore Hotel", "amount": 199.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-12-01", "merchant": "Poke Bar", "amount": 19.75, "category": "meals"}},
+    {"item_id": "4", "receipt": {"date": "2026-12-02", "merchant": "TheBus Shuttle", "amount": 12.0, "category": "ground_transport"}}
+  ]
+}

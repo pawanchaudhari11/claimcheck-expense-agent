@@ -1,0 +1,13 @@
+{
+  "claim_id": "CLM-018",
+  "employee": "Rowan Diaz (fictional)",
+  "purpose": "Branch opening in Nashville",
+  "trip_start": "2026-11-12",
+  "trip_end": "2026-11-13",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-11-12", "merchant": "Southwest", "amount": 219.0, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-11-12", "merchant": "Music Row Hotel", "amount": 188.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-11-12", "merchant": "Office Depot", "amount": 23.5}},
+    {"item_id": "4", "receipt": {"date": "2026-11-13", "merchant": "Hot Chicken Shack", "amount": 18.9, "category": "meals"}}
+  ]
+}

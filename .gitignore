@@ -1,7 +1,28 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
+
+# Secrets: API keys live here, never commit
 .env
+
+# OS / editor
 .DS_Store
+.Rhistory
+
+# Personal planning notes and course files (not part of the project)
 req.txt
 rubric.txt
+FINAL_PROJECT_PLAN.md
+Screenshot*.png
+
+# Mini-project presentation materials (large media; the final deck is in docs/presentation/)
+*.m4v
+*.key
+ClaimCheck.pptx
+ClaimCheck_Poster_3min.pptx
+Mini_Project_Blank_Poster-1.pptx
+Expense Reimbursement Tracker.pptx
+ClaimCheck_presentation.html
+Presentation_Script_3min.md
+Poster_Speech.md

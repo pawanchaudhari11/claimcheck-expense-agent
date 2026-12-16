@@ -1,0 +1,14 @@
+{
+  "claim_id": "CLM-011",
+  "employee": "Drew Castillo (fictional)",
+  "purpose": "Regional sales kickoff in Dallas",
+  "trip_start": "2026-12-02",
+  "trip_end": "2026-12-03",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-12-02", "merchant": "American Airlines", "amount": 312.6, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-12-02", "merchant": "Uptown Grand Hotel", "amount": 215.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-12-02", "merchant": "Deep Ellum Tacos", "amount": 21.3, "category": "meals"}},
+    {"item_id": "4", "receipt": {"date": "2026-12-02", "merchant": "Prairie Steakhouse", "amount": 66.8, "category": "meals"}},
+    {"item_id": "5", "receipt": {"date": "2026-12-03", "merchant": "Uber", "amount": 42.0, "category": "ground_transport"}}
+  ]
+}

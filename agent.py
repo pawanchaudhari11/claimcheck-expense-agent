@@ -14,11 +14,14 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from llm import GroqClient, LLMError, ToolCall
+from evidence import evidence_gaps
+from llm import ChatClient, LLMError, QuotaExhausted, ToolCall
 from tools import TOOL_SCHEMAS, ToolError, build_registry, load_claim
 
 MAX_TURNS = 15
 MAX_NUDGES = 3
+MAX_GATE_REFUSALS = 2      # enforced variant: refuse an unsupported submission at most this often
+VARIANTS = ("baseline", "enforced")
 LOG_DIR = Path(__file__).parent / "logs"
 
 SYSTEM_PROMPT = """\
@@ -86,6 +89,10 @@ class RunLog:
         LOG_DIR.mkdir(exist_ok=True)
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         self.path = LOG_DIR / f"{self.claim_id}_{self.tag}_{stamp}.jsonl"
+        n = 2
+        while self.path.exists():          # two runs started in the same second
+            self.path = LOG_DIR / f"{self.claim_id}_{self.tag}_{stamp}-{n}.jsonl"
+            n += 1
 
     def add(self, kind: str, **data: Any) -> None:
         event = {"t": datetime.now().isoformat(timespec="seconds"), "event": kind, **data}
@@ -108,43 +115,72 @@ class ReviewResult:
     log_path: Path
     stop_reason: str
     turns: int
+    variant: str = "baseline"
+    model: str = ""
+    requests: int = 0
+    usage: dict = field(default_factory=lambda: {"input": 0, "output": 0, "cached": 0, "cost": 0.0})
+    provider: str = ""
+    gate_refusals: int = 0
+    gate_overridden: bool = False
+    seconds: float = 0.0
 
 
 # --------------------------------------------------------------------------- #
 # The loop
 # --------------------------------------------------------------------------- #
 def review_claim(claim_id: str, model: str | None = None, interactive: bool = False,
-                 verbose: bool = True, llm=None) -> ReviewResult:
-    """Run the agent on one claim. `llm` can be replaced by a fake in tests."""
-    llm = llm or GroqClient(model)
+                 verbose: bool = True, llm=None, variant: str = "baseline",
+                 provider: str | None = None) -> ReviewResult:
+    """Run the agent on one claim. `llm` can be replaced by a fake in tests.
+
+    variant="baseline": the mini-project agent, unchanged.
+    variant="enforced": same prompt and tools, but submit_recommendation is refused
+    (returned to the model as a tool error listing the gaps) until the evidence
+    checks in evidence.py pass, at most MAX_GATE_REFUSALS times.
+    """
+    if variant not in VARIANTS:
+        raise ValueError(f"variant must be one of {VARIANTS}")
+    llm = llm or ChatClient(model, provider=provider)
     registry = build_registry(interactive)
-    log = RunLog(claim_id, tag=llm.name)
+    log = RunLog(claim_id, tag=f"{llm.name}-{variant}")
+    started = time.time()
     say = print if verbose else (lambda *a, **k: None)
 
     claim = load_claim(claim_id)
     user_msg = ("Please review this expense claim and recommend a decision.\n\n"
                 f"```json\n{json.dumps(claim, indent=2)}\n```")
     llm.add_user(user_msg)
-    log.add("start", claim_id=claim_id, api=llm.name, model=llm.model,
+    log.add("start", claim_id=claim_id, api=llm.name, model=llm.model, variant=variant,
             interactive=interactive, system_prompt=SYSTEM_PROMPT, user_message=user_msg)
     say(f"\n=== Reviewing {claim_id} ({claim.get('purpose', '')}) "
-        f"with {llm.name}:{llm.model} ===")
+        f"with {llm.name}:{llm.model} [{variant}] ===")
 
     tool_calls: list[dict] = []
     recommendation: dict | None = None
     stop_reason, nudges, turn = "max_turns", 0, 0
+    requests, usage = 0, {"input": 0, "output": 0, "cached": 0, "cost": 0.0}
+    refusals, overridden = 0, False
 
     for turn in range(1, MAX_TURNS + 1):
         t0 = time.time()
         try:
             t = llm.call(SYSTEM_PROMPT, TOOL_SCHEMAS)
+        except QuotaExhausted as e:
+            log.add("llm_error", turn=turn, error=str(e), quota=True)
+            say(f"\n[turn {turn}] QUOTA EXHAUSTED: {e}")
+            stop_reason = "quota_exhausted"
+            break
         except LLMError as e:
             log.add("llm_error", turn=turn, error=str(e))
             say(f"\n[turn {turn}] MODEL ERROR: {e}")
             stop_reason = "llm_error"
             break
+        requests += 1
+        for k in usage:
+            usage[k] += (t.usage or {}).get(k) or 0
         llm.add_assistant(t)
         log.add("model_response", turn=turn, stop=t.stop, model=t.model,
+                host=getattr(llm, "last_host", ""),
                 seconds=round(time.time() - t0, 1), usage=t.usage,
                 reasoning=t.reasoning, text=t.text,
                 tool_calls=[{"id": c.id, "name": c.name, "input": c.input}
@@ -176,6 +212,17 @@ def review_claim(claim_id: str, model: str | None = None, interactive: bool = Fa
         for c in t.tool_calls:
             say(f"\n[turn {turn}] TOOL CALL   -> {c.name}({json.dumps(c.input)})")
             output, is_error = _run_tool(c, registry)
+            if c.name == "submit_recommendation" and not is_error and variant == "enforced":
+                gaps = evidence_gaps(claim, tool_calls, c.input)
+                if gaps and refusals < MAX_GATE_REFUSALS:
+                    refusals += 1
+                    output, is_error = {"error": "Submission refused: the recommendation is not "
+                                        "yet backed by tool results. Fix these gaps, then "
+                                        "submit again.", "gaps": gaps}, True
+                    log.add("gate_refusal", turn=turn, refusal=refusals, gaps=gaps)
+                elif gaps:
+                    overridden = True
+                    log.add("gate_override", turn=turn, gaps=gaps)
             if c.name == "submit_recommendation" and not is_error:
                 recommendation = dict(c.input)
             say(f"[turn {turn}] TOOL RESULT {'(ERROR) ' if is_error else ''}<- {_short(output)}")
@@ -190,10 +237,22 @@ def review_claim(claim_id: str, model: str | None = None, interactive: bool = Fa
             stop_reason = "submitted"
             break
 
-    log.add("end", stop_reason=stop_reason, turns=turn, recommendation=recommendation)
+    seconds = round(time.time() - started, 1)
+    log.add("end", stop_reason=stop_reason, turns=turn, recommendation=recommendation,
+            requests=requests, usage=usage, gate_refusals=refusals,
+            gate_overridden=overridden, seconds=seconds)
     _print_recommendation(say, claim_id, recommendation, stop_reason)
+    if refusals:
+        say(f"  evidence gate refused {refusals} submission(s)"
+            f"{' (then let one through after the limit)' if overridden else ''}")
+    say(f"  requests: {requests}  tokens in/out/cached: "
+        f"{usage['input']}/{usage['output']}/{usage['cached']}"
+        + (f"  cost: ${usage['cost']:.4f}" if usage["cost"] else ""))
     say(f"  full log: {log.path}")
-    return ReviewResult(claim_id, recommendation, tool_calls, log.path, stop_reason, turn)
+    return ReviewResult(claim_id, recommendation, tool_calls, log.path, stop_reason, turn,
+                        variant=variant, model=llm.model, requests=requests, usage=usage,
+                        provider=llm.name,
+                        gate_refusals=refusals, gate_overridden=overridden, seconds=seconds)
 
 
 def _run_tool(c: ToolCall, registry: dict) -> tuple[dict, bool]:
@@ -208,6 +267,8 @@ def _run_tool(c: ToolCall, registry: dict) -> tuple[dict, bool]:
         return registry[c.name](**c.input), False
     except ToolError as e:
         return {"error": str(e)}, True
+    except Exception as e:   # a tool bug or odd input must not crash the whole run
+        return {"error": f"Tool {c.name} failed: {type(e).__name__}: {str(e)[:200]}"}, True
 
 
 def _print_recommendation(say, claim_id, rec, stop_reason) -> None:

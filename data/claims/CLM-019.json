@@ -1,0 +1,14 @@
+{
+  "claim_id": "CLM-019",
+  "employee": "Emerson Wright (fictional)",
+  "purpose": "Investor meeting in New Orleans",
+  "trip_start": "2026-11-19",
+  "trip_end": "2026-11-20",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-11-19", "merchant": "Delta", "amount": 298.0, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-11-19", "merchant": "French Quarter Hotel", "amount": 194.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-11-19", "merchant": "Bourbon Street Oyster Bar", "amount": 42.0, "category": "meals", "alcohol": true}},
+    {"item_id": "4", "receipt": {"date": "2026-11-19", "merchant": "Magazine St Creole", "amount": 40.0, "category": "meals"}},
+    {"item_id": "5", "receipt": {"date": "2026-11-20", "merchant": "United Cab", "amount": 26.0, "category": "ground_transport"}}
+  ]
+}

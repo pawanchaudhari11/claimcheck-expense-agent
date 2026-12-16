@@ -1,0 +1,15 @@
+{
+  "claim_id": "CLM-006",
+  "employee": "Morgan Ellis (fictional)",
+  "purpose": "Customer training in Boston",
+  "trip_start": "2026-11-09",
+  "trip_end": "2026-11-11",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-11-09", "merchant": "Delta", "amount": 344.8, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-11-09", "merchant": "Harborview Hotel", "amount": 185.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-11-10", "merchant": "Harborview Hotel", "amount": 235.0, "category": "lodging"}},
+    {"item_id": "4", "receipt": {"date": "2026-11-10", "merchant": "Back Bay Bagels", "amount": 12.4, "category": "meals"}},
+    {"item_id": "5", "receipt": {"date": "2026-11-10", "merchant": "Oyster House", "amount": 49.9, "category": "meals"}},
+    {"item_id": "6", "receipt": {"date": "2026-11-11", "merchant": "Uber", "amount": 38.6, "category": "ground_transport"}}
+  ]
+}
