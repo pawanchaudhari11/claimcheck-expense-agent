@@ -16,7 +16,6 @@ outcome in the baseline-vs-enforced comparison.
 
 from __future__ import annotations
 
-import json
 import re
 from collections import defaultdict
 
@@ -191,8 +190,3 @@ def summarize(claim: dict, tool_calls: list[dict], submission: dict | None) -> d
         "multi_meal_days_calculated": len(covered),
         "unsupported_numbers": unsupported_numbers(claim, tool_calls, submission),
     }
-
-
-if __name__ == "__main__":   # quick manual check
-    from tools import load_claim
-    print(json.dumps(multi_meal_days(load_claim("CLM-014"))))
