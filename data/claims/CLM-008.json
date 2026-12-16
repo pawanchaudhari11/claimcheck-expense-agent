@@ -1,0 +1,13 @@
+{
+  "claim_id": "CLM-008",
+  "employee": "Riley Patel (fictional)",
+  "purpose": "Client dinner in San Francisco",
+  "trip_start": "2026-11-18",
+  "trip_end": "2026-11-19",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-11-18", "merchant": "Alaska Airlines", "amount": 254.0, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-11-18", "merchant": "Embarcadero Inn", "amount": 192.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-11-18", "merchant": "Pier 39 Brasserie", "amount": 58.0, "category": "meals", "alcohol": true}},
+    {"item_id": "4", "receipt": {"date": "2026-11-19", "merchant": "Waymo", "amount": 31.75, "category": "ground_transport"}}
+  ]
+}

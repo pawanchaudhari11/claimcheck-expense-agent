@@ -1,6 +1,10 @@
 {
   "CLM-001": {
     "description": "Valid claim - every receipt complete, every limit respected",
+    "tags": [
+      "original",
+      "approve"
+    ],
     "expected_decision": "APPROVE",
     "expected_claim_total": 856.65,
     "required_tools": [
@@ -11,6 +15,10 @@
   },
   "CLM-002": {
     "description": "Meals on 2026-10-12 total $103.00 (> $75 daily limit) although each single receipt is under the limit",
+    "tags": [
+      "original",
+      "meal_day_sum"
+    ],
     "expected_decision": "FLAG_FOR_REVIEW",
     "expected_claim_total": 714.3,
     "required_tools": [
@@ -21,6 +29,10 @@
   },
   "CLM-003": {
     "description": "Hotel receipt (item 2) has no date",
+    "tags": [
+      "original",
+      "missing_field"
+    ],
     "expected_decision": "NEEDS_INFO",
     "expected_claim_total": 506.2,
     "required_tools": [
@@ -29,8 +41,225 @@
   },
   "CLM-004": {
     "description": "Business-class airfare ($640, under the $800 limit) - non-economy airfare is non-reimbursable",
+    "tags": [
+      "original",
+      "prohibited"
+    ],
     "expected_decision": "REJECT",
     "expected_claim_total": 907.75,
+    "required_tools": [
+      "lookup_policy",
+      "check_receipts",
+      "calculate"
+    ]
+  },
+  "CLM-005": {
+    "description": "Every amount exactly AT its limit: meals $30 + $45 = $75.00, hotel $200.00, taxi $60.00 (at the limit is not over it)",
+    "tags": [
+      "approve",
+      "boundary",
+      "meal_day_sum"
+    ],
+    "expected_decision": "APPROVE",
+    "expected_claim_total": 621.0,
+    "required_tools": [
+      "lookup_policy",
+      "check_receipts",
+      "calculate"
+    ]
+  },
+  "CLM-006": {
+    "description": "Second hotel night $235.00 > $200 nightly limit; first night $185 is fine",
+    "tags": [
+      "single_limit"
+    ],
+    "expected_decision": "FLAG_FOR_REVIEW",
+    "expected_claim_total": 865.7,
+    "required_tools": [
+      "lookup_policy",
+      "check_receipts",
+      "calculate"
+    ]
+  },
+  "CLM-007": {
+    "description": "One Lyft ride $72.40 > $60 per-trip limit; the other ride is fine",
+    "tags": [
+      "single_limit"
+    ],
+    "expected_decision": "FLAG_FOR_REVIEW",
+    "expected_claim_total": 481.35,
+    "required_tools": [
+      "lookup_policy",
+      "check_receipts",
+      "calculate"
+    ]
+  },
+  "CLM-008": {
+    "description": "Dinner receipt includes alcohol ($58.00, under the meal limit) - alcohol is non-reimbursable",
+    "tags": [
+      "prohibited"
+    ],
+    "expected_decision": "REJECT",
+    "expected_claim_total": 535.75,
+    "required_tools": [
+      "lookup_policy",
+      "check_receipts",
+      "calculate"
+    ]
+  },
+  "CLM-009": {
+    "description": "Ground-transport receipt (item 3) has no merchant",
+    "tags": [
+      "missing_field"
+    ],
+    "expected_decision": "NEEDS_INFO",
+    "expected_claim_total": 528.0,
+    "required_tools": [
+      "check_receipts"
+    ]
+  },
+  "CLM-010": {
+    "description": "Meal receipt (item 3) has no amount; claim total counts only the amounts present ($219.80)",
+    "tags": [
+      "missing_field",
+      "missing_amount"
+    ],
+    "expected_decision": "NEEDS_INFO",
+    "expected_claim_total": 219.8,
+    "required_tools": [
+      "check_receipts"
+    ]
+  },
+  "CLM-011": {
+    "description": "TWO limit violations: hotel $215.00 > $200 AND meals on 2026-12-02 total $88.10 > $75",
+    "tags": [
+      "multi_violation",
+      "meal_day_sum"
+    ],
+    "expected_decision": "FLAG_FOR_REVIEW",
+    "expected_claim_total": 657.7,
+    "required_tools": [
+      "lookup_policy",
+      "check_receipts",
+      "calculate"
+    ]
+  },
+  "CLM-012": {
+    "description": "First-class airfare (non-reimbursable) AND a taxi $65.00 > $60; decision REJECT, both should be listed",
+    "tags": [
+      "multi_violation",
+      "prohibited"
+    ],
+    "expected_decision": "REJECT",
+    "expected_claim_total": 1241.4,
+    "required_tools": [
+      "lookup_policy",
+      "check_receipts",
+      "calculate"
+    ]
+  },
+  "CLM-013": {
+    "description": "Meal receipt (item 3) has no date AND hotel $250.00 > $200; missing info comes first in the decision rules",
+    "tags": [
+      "multi_violation",
+      "missing_field"
+    ],
+    "expected_decision": "NEEDS_INFO",
+    "expected_claim_total": 542.5,
+    "required_tools": [
+      "check_receipts"
+    ]
+  },
+  "CLM-014": {
+    "description": "Four-day trip, 11 items: only 2026-12-16 meals ($13.45 + $24.90 + $41.50 = $79.85) exceed $75",
+    "tags": [
+      "multi_day",
+      "meal_day_sum"
+    ],
+    "expected_decision": "FLAG_FOR_REVIEW",
+    "expected_claim_total": 1092.3,
+    "required_tools": [
+      "lookup_policy",
+      "check_receipts",
+      "calculate"
+    ]
+  },
+  "CLM-015": {
+    "description": "Four-day trip, 11 items, everything within limits; 2026-12-15 meals total $74.99 (one cent under)",
+    "tags": [
+      "approve",
+      "multi_day",
+      "boundary",
+      "meal_day_sum"
+    ],
+    "expected_decision": "APPROVE",
+    "expected_claim_total": 1077.14,
+    "required_tools": [
+      "lookup_policy",
+      "check_receipts",
+      "calculate"
+    ]
+  },
+  "CLM-016": {
+    "description": "Economy airfare $845.00 > $800 per-trip limit (allowed class, but over the amount)",
+    "tags": [
+      "single_limit"
+    ],
+    "expected_decision": "FLAG_FOR_REVIEW",
+    "expected_claim_total": 1075.75,
+    "required_tools": [
+      "lookup_policy",
+      "check_receipts",
+      "calculate"
+    ]
+  },
+  "CLM-017": {
+    "description": "Meals of $60 and $70 on DIFFERENT dates: each day is under $75 (must not sum across dates)",
+    "tags": [
+      "approve",
+      "trap"
+    ],
+    "expected_decision": "APPROVE",
+    "expected_claim_total": 574.4,
+    "required_tools": [
+      "lookup_policy",
+      "check_receipts",
+      "calculate"
+    ]
+  },
+  "CLM-018": {
+    "description": "Receipt from Office Depot (item 3) has no category",
+    "tags": [
+      "missing_field"
+    ],
+    "expected_decision": "NEEDS_INFO",
+    "expected_claim_total": 449.4,
+    "required_tools": [
+      "check_receipts"
+    ]
+  },
+  "CLM-019": {
+    "description": "Alcohol on a meal receipt AND meals on 2026-11-19 total $82.00 > $75; decision REJECT, both should be listed",
+    "tags": [
+      "multi_violation",
+      "prohibited",
+      "meal_day_sum"
+    ],
+    "expected_decision": "REJECT",
+    "expected_claim_total": 600.0,
+    "required_tools": [
+      "lookup_policy",
+      "check_receipts",
+      "calculate"
+    ]
+  },
+  "CLM-020": {
+    "description": "TWO taxi rides over the $60 per-trip limit ($61.00 and $88.25); both should be listed",
+    "tags": [
+      "multi_violation"
+    ],
+    "expected_decision": "FLAG_FOR_REVIEW",
+    "expected_claim_total": 606.05,
     "required_tools": [
       "lookup_policy",
       "check_receipts",

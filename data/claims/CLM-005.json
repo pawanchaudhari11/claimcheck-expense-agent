@@ -1,0 +1,14 @@
+{
+  "claim_id": "CLM-005",
+  "employee": "Taylor Brooks (fictional)",
+  "purpose": "Team offsite in Denver",
+  "trip_start": "2026-10-26",
+  "trip_end": "2026-10-27",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-10-26", "merchant": "Frontier Airlines", "amount": 286.0, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-10-26", "merchant": "Mile High Suites", "amount": 200.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-10-26", "merchant": "Union Station Cafe", "amount": 30.0, "category": "meals"}},
+    {"item_id": "4", "receipt": {"date": "2026-10-26", "merchant": "Larimer Kitchen", "amount": 45.0, "category": "meals"}},
+    {"item_id": "5", "receipt": {"date": "2026-10-27", "merchant": "Denver Yellow Cab", "amount": 60.0, "category": "ground_transport"}}
+  ]
+}

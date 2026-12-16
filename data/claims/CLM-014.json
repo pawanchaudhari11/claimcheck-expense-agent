@@ -1,0 +1,20 @@
+{
+  "claim_id": "CLM-014",
+  "employee": "Logan Mehta (fictional)",
+  "purpose": "Four-day partner summit in Washington DC",
+  "trip_start": "2026-12-14",
+  "trip_end": "2026-12-17",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-12-14", "merchant": "JetBlue", "amount": 289.5, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-12-14", "merchant": "Capitol View Hotel", "amount": 196.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-12-15", "merchant": "Capitol View Hotel", "amount": 196.0, "category": "lodging"}},
+    {"item_id": "4", "receipt": {"date": "2026-12-16", "merchant": "Capitol View Hotel", "amount": 196.0, "category": "lodging"}},
+    {"item_id": "5", "receipt": {"date": "2026-12-14", "merchant": "Union Market", "amount": 34.2, "category": "meals"}},
+    {"item_id": "6", "receipt": {"date": "2026-12-15", "merchant": "Daily Bread", "amount": 11.6, "category": "meals"}},
+    {"item_id": "7", "receipt": {"date": "2026-12-15", "merchant": "Penn Quarter Bistro", "amount": 52.4, "category": "meals"}},
+    {"item_id": "8", "receipt": {"date": "2026-12-16", "merchant": "Daily Bread", "amount": 13.45, "category": "meals"}},
+    {"item_id": "9", "receipt": {"date": "2026-12-16", "merchant": "Dupont Noodles", "amount": 24.9, "category": "meals"}},
+    {"item_id": "10", "receipt": {"date": "2026-12-16", "merchant": "Georgetown Chophouse", "amount": 41.5, "category": "meals"}},
+    {"item_id": "11", "receipt": {"date": "2026-12-17", "merchant": "Metro Taxi", "amount": 36.75, "category": "ground_transport"}}
+  ]
+}

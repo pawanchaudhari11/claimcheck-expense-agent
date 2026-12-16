@@ -1,0 +1,20 @@
+{
+  "claim_id": "CLM-015",
+  "employee": "Reese Thompson (fictional)",
+  "purpose": "Four-day engineering offsite in Portland",
+  "trip_start": "2026-12-14",
+  "trip_end": "2026-12-17",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-12-14", "merchant": "Alaska Airlines", "amount": 337.2, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-12-14", "merchant": "Pearl District Inn", "amount": 182.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-12-15", "merchant": "Pearl District Inn", "amount": 182.0, "category": "lodging"}},
+    {"item_id": "4", "receipt": {"date": "2026-12-16", "merchant": "Pearl District Inn", "amount": 182.0, "category": "lodging"}},
+    {"item_id": "5", "receipt": {"date": "2026-12-14", "merchant": "Voodoo Bakery", "amount": 8.75, "category": "meals"}},
+    {"item_id": "6", "receipt": {"date": "2026-12-14", "merchant": "Hawthorne Thai", "amount": 38.4, "category": "meals"}},
+    {"item_id": "7", "receipt": {"date": "2026-12-15", "merchant": "Stumptown Cafe", "amount": 14.25, "category": "meals"}},
+    {"item_id": "8", "receipt": {"date": "2026-12-15", "merchant": "Burnside Burgers", "amount": 22.1, "category": "meals"}},
+    {"item_id": "9", "receipt": {"date": "2026-12-15", "merchant": "Willamette Supper Club", "amount": 38.64, "category": "meals"}},
+    {"item_id": "10", "receipt": {"date": "2026-12-16", "merchant": "Food Cart Pod", "amount": 17.5, "category": "meals"}},
+    {"item_id": "11", "receipt": {"date": "2026-12-17", "merchant": "Radio Cab", "amount": 54.3, "category": "ground_transport"}}
+  ]
+}

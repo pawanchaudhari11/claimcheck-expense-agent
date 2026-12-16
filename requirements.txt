@@ -1,2 +1,7 @@
-# No third-party packages are needed: the project uses only the Python 3.10+
-# standard library (the Groq API is called with urllib).
+# The agent itself needs no third-party packages: Python 3.10+ standard library only
+# (API calls use urllib).
+#
+# Optional extras:
+matplotlib      # charts in `python3 main.py analyze` (tables are written without it)
+# fpdf2         # only to rebuild docs/ClaimCheck_Final_Report.pdf
+# python-pptx   # only to rebuild docs/presentation/ClaimCheck_Final_Presentation.pptx

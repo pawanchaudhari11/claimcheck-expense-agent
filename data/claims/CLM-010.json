@@ -1,0 +1,13 @@
+{
+  "claim_id": "CLM-010",
+  "employee": "Avery Kim (fictional)",
+  "purpose": "Workshop in Philadelphia",
+  "trip_start": "2026-11-30",
+  "trip_end": "2026-12-01",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-11-30", "merchant": "Lyft", "amount": 31.0, "category": "ground_transport"}},
+    {"item_id": "2", "receipt": {"date": "2026-11-30", "merchant": "Rittenhouse Rooms", "amount": 179.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-11-30", "merchant": "Reading Terminal Grill", "category": "meals"}},
+    {"item_id": "4", "receipt": {"date": "2026-12-01", "merchant": "Liberty Coffee", "amount": 9.8, "category": "meals"}}
+  ]
+}

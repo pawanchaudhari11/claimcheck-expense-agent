@@ -1,0 +1,13 @@
+{
+  "claim_id": "CLM-013",
+  "employee": "Sky Robinson (fictional)",
+  "purpose": "Data center visit in Phoenix",
+  "trip_start": "2026-12-09",
+  "trip_end": "2026-12-10",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-12-09", "merchant": "Southwest", "amount": 231.0, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-12-09", "merchant": "Camelback Resort", "amount": 250.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"merchant": "Sonoran Grill", "amount": 33.6, "category": "meals"}},
+    {"item_id": "4", "receipt": {"date": "2026-12-10", "merchant": "Lyft", "amount": 27.9, "category": "ground_transport"}}
+  ]
+}

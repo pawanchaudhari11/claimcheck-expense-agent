@@ -1,0 +1,13 @@
+{
+  "claim_id": "CLM-012",
+  "employee": "Quinn Harper (fictional)",
+  "purpose": "Board presentation in Miami",
+  "trip_start": "2026-12-07",
+  "trip_end": "2026-12-08",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-12-07", "merchant": "United Airlines", "amount": 950.0, "category": "airfare", "class": "first"}},
+    {"item_id": "2", "receipt": {"date": "2026-12-07", "merchant": "Brickell Bay Hotel", "amount": 198.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-12-07", "merchant": "Little Havana Cafe", "amount": 28.4, "category": "meals"}},
+    {"item_id": "4", "receipt": {"date": "2026-12-08", "merchant": "Yellow Cab Miami", "amount": 65.0, "category": "ground_transport"}}
+  ]
+}

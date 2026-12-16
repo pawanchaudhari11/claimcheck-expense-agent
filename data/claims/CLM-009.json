@@ -1,0 +1,13 @@
+{
+  "claim_id": "CLM-009",
+  "employee": "Jamie Ortiz (fictional)",
+  "purpose": "Supplier audit in Atlanta",
+  "trip_start": "2026-11-23",
+  "trip_end": "2026-11-24",
+  "line_items": [
+    {"item_id": "1", "receipt": {"date": "2026-11-23", "merchant": "Delta", "amount": 276.3, "category": "airfare", "class": "economy"}},
+    {"item_id": "2", "receipt": {"date": "2026-11-23", "merchant": "Peachtree Lodge", "amount": 171.0, "category": "lodging"}},
+    {"item_id": "3", "receipt": {"date": "2026-11-23", "amount": 44.5, "category": "ground_transport"}},
+    {"item_id": "4", "receipt": {"date": "2026-11-24", "merchant": "Southern Table", "amount": 36.2, "category": "meals"}}
+  ]
+}

@@ -18,6 +18,7 @@ from __future__ import annotations
 import ast
 import json
 import operator
+import re
 from pathlib import Path
 from typing import Any, Callable
 
@@ -40,8 +41,15 @@ def load_policy() -> dict:
         return json.load(f)
 
 
+_CLAIM_ID = re.compile(r"CLM-\d{3}")
+
+
 def load_claim(claim_id: str) -> dict:
-    path = CLAIMS_DIR / f"{claim_id}.json"
+    # The model chooses claim_id, so check its shape before touching the file system
+    # (a real run once sent "CLM-CLM-011" followed by hundreds of garbage characters).
+    if not isinstance(claim_id, str) or not _CLAIM_ID.fullmatch(claim_id.strip()):
+        raise ToolError(f"Invalid claim_id {str(claim_id)[:40]!r}: expected the form CLM-001.")
+    path = CLAIMS_DIR / f"{claim_id.strip()}.json"
     if not path.is_file():
         raise ToolError(f"No claim file found for claim_id '{claim_id}'.")
     with path.open() as f:
