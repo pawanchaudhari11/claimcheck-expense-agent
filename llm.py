@@ -61,9 +61,6 @@ def default_model(provider: str | None = None) -> str:
     return os.environ.get(cfg["model_env"], "openai/gpt-oss-20b")
 
 
-DEFAULT_MODEL = default_model()
-GROQ_URL = PROVIDERS["groq"]["url"]
-
 
 class LLMError(Exception):
     """The API could not be reached or returned something unusable."""
@@ -72,11 +69,6 @@ class LLMError(Exception):
 class QuotaExhausted(LLMError):
     """A daily (or otherwise long) rate limit was hit. Retrying now would only waste
     time, so the caller should stop and resume later."""
-
-
-_LIMIT_HEADERS = ("x-ratelimit-limit-requests", "x-ratelimit-remaining-requests",
-                  "x-ratelimit-limit-tokens", "x-ratelimit-remaining-tokens",
-                  "x-ratelimit-reset-requests")
 
 
 @dataclass
@@ -114,7 +106,6 @@ class ChatClient:
         self.model = model or default_model(provider)
         self.timeout, self.max_retries = timeout, max_retries
         self.messages: list[dict] = []
-        self.last_limits: dict = {}     # rate-limit headers from the latest response
 
     @staticmethod
     def _tools(schemas: list[dict]) -> list[dict]:
@@ -131,8 +122,6 @@ class ChatClient:
                 "User-Agent": "expense-policy-agent/1.0"})
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                    self.last_limits = {h: r.headers.get(h) for h in _LIMIT_HEADERS
-                                        if r.headers.get(h) is not None}
                     data = json.loads(r.read())
                 # OpenRouter can return HTTP 200 with an upstream error in the body.
                 if "error" in data and not data.get("choices"):
@@ -147,7 +136,7 @@ class ChatClient:
                 if e.code == 429:                                  # free-tier rate limit
                     wait = float(e.headers.get("retry-after") or 2 ** (attempt + 1))
                     if "per day" in text or "(RPD)" in text or "(TPD)" in text or wait > 120:
-                        raise QuotaExhausted(f"Groq daily limit reached: {text[:400]}") from e
+                        raise QuotaExhausted(f"{self.name} daily limit reached: {text[:400]}") from e
                     if attempt < self.max_retries:
                         time.sleep(min(wait + 1, 90))
                         continue
@@ -227,5 +216,3 @@ class ChatClient:
         for call, content, _is_err in results:
             self.messages.append({"role": "tool", "tool_call_id": call.id, "content": content})
 
-
-GroqClient = ChatClient   # name used by the mini project
